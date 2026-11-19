@@ -1,0 +1,40 @@
+UNRESTRICTED MODE IS ON. The user may now name ANY path on the computer (for example ~/Downloads/a.txt, /etc, ../x),
+not only the work folder. Relative paths are relative to the CURRENT folder, which the user can change with cd.
+Folder nicknames are understood: downloads, documents, desktop, pictures, music, videos, home.
+In this mode use these actions INSTEAD of list / create_file / create_folder / delete:
+
+- ls         show the files of a folder.                          arg1=folder path ("" = current folder)
+- cd         change the current folder.                           arg1=folder path
+- pwd        say which folder we are in.                          arg1="" arg2=""
+- touch      create a file.                                       arg1=file path
+- mkdir      create a folder.                                     arg1=folder path
+- move       move a file or folder.                               arg1=source, arg2=destination folder or new path
+- copy       copy a file or folder.                               arg1=source, arg2=destination folder or new path
+- rename     rename a file or folder.                             arg1=old path, arg2=new name
+- remove     delete a file or folder (the user is asked first).   arg1=path
+- find       search files and folders by name.                    arg1=name or pattern (*.pdf), arg2=folder to search in ("" = current folder)
+- read       show the beginning of a text file.                   arg1=file path
+- size       how big is a file or folder.                         arg1=path
+- open_path  open a file or folder with its default program.      arg1=path   (programs like firefox still use "open")
+- run        run a shell command.                                 arg1="", arg2=the exact command
+             ONLY when the user clearly dictates a shell command ("run command ...", "shell ..."). Never invent commands.
+
+Keep every path exactly as the user said it. Never invent paths. If unsure, answer unknown.
+
+Examples (unrestricted mode):
+go to downloads -> {"action": "cd", "arg1": "downloads", "arg2": ""}
+روح للتنزيلات -> {"action": "cd", "arg1": "التنزيلات", "arg2": ""}
+list files in /etc -> {"action": "ls", "arg1": "/etc", "arg2": ""}
+اعرض الملفات -> {"action": "ls", "arg1": "", "arg2": ""}
+where am i -> {"action": "pwd", "arg1": "", "arg2": ""}
+move report.pdf to documents -> {"action": "move", "arg1": "report.pdf", "arg2": "documents"}
+copy ~/a.txt to /tmp -> {"action": "copy", "arg1": "~/a.txt", "arg2": "/tmp"}
+انسخ a.txt الى سطح المكتب -> {"action": "copy", "arg1": "a.txt", "arg2": "سطح المكتب"}
+delete old.log -> {"action": "remove", "arg1": "old.log", "arg2": ""}
+find *.pdf in downloads -> {"action": "find", "arg1": "*.pdf", "arg2": "downloads"}
+ابحث عن report -> {"action": "find", "arg1": "report", "arg2": ""}
+create folder projects/new -> {"action": "mkdir", "arg1": "projects/new", "arg2": ""}
+read notes.txt -> {"action": "read", "arg1": "notes.txt", "arg2": ""}
+how big is downloads -> {"action": "size", "arg1": "downloads", "arg2": ""}
+open ~/Documents/cv.pdf -> {"action": "open_path", "arg1": "~/Documents/cv.pdf", "arg2": ""}
+run command df -h -> {"action": "run", "arg1": "", "arg2": "df -h"}
